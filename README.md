@@ -25,3 +25,20 @@ Activate on MacOS/Unix:
 Activate on Windows:
 
 `.venv\Scripts\activate`
+
+## Start the Backend
+
+From the root of the project, run:
+
+```bash
+cd backend
+fastapi dev main.py
+```
+
+> Pro Tip!
+>
+> Once the back end is running you can view the auto generated docs at:
+> http://localhost:8000/docs
+>
+> If you prefer to use Bruno or Postman, you can import the collection from:
+> http://localhost:8000/openapi.json

@@ -1,2 +1,5 @@
 # Environment Variable Files
 *.env
+
+# Caches
+__pycache__
