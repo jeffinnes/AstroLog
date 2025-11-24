@@ -1,10 +1,28 @@
+import os
+from dotenv import load_dotenv
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from sqlmodel import SQLModel, Session, create_engine, select
+from schemas import Celestial_Object
+
+load_dotenv()
+
+dbConnectionURL = os.getenv('db_url')
+engine = create_engine(dbConnectionURL, echo=True)
+
+def createDBandTables():
+  SQLModel.metadata.create_all(engine)
 
 app = FastAPI(
   title='Astro Log API',
   description='The Astro Log API facilitates data handling between the database and the Frontend.',
   version='1.0.0'
 )
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+  createDBandTables()
+  yield
 
 @app.get('/', tags=['root'], name='Root')
 def getRoot():
@@ -13,3 +31,10 @@ def getRoot():
 @app.get('/hello-world', tags=['test'], name='Hello World', description='Get a "Hello World" response.')
 def getHelloWorld():
   return {'message':'Hello World'}
+
+@app.get('/objects', tags=['Celestial Objects'], name='Get Celestial Objects', description='Returns a list of all Celestial Objects in the database. (Not an exaustive list of all known objects)')
+def getAllObjects():
+  with Session(engine) as session:
+    statement = select(Celestial_Object)
+    results = session.exec(statement)
+    return results
