@@ -25,3 +25,12 @@ Activate on MacOS/Unix:
 Activate on Windows:
 
 `.venv\Scripts\activate`
+
+## Start the Backend
+
+From the root of the project, run:
+
+```bash
+cd backend
+fastapi dev main.py
+```
