@@ -47,11 +47,12 @@ def getAllObjects():
     return results
 
 # Endpoint to get one celestial object by ID
+# Note the type hint in the function def tells FastAPI what is expected and enables automatic conversion
 @app.get('/objects/{object_id}',
          tags = ['Celestial Objects'],
          name = 'Get Celestial Object by ID',
          description = 'Returns a Celestial Object from the database if one exists with matching ID')
-def getOneObject(object_id):
+def getOneObject(object_id: int):
   with Session(engine) as session:
     statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
     results = session.exec(statement).all()
@@ -85,5 +86,31 @@ def addNewObjectRecord(newObject: Celestial_Object, response: Response):
     return
 
 # ToDo PUT endpoint for updating celestial objects
+@app.put('/objects/{object_id}',
+         tags = ['Celestial Objects'],
+         name = 'Update Existing Celestial Object',
+         description = 'Updates the Celestial Object record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object,):
+  with Session(engine) as session:
+    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    celObject = session.exec(statement).first()
+
+    # Check that the object to update exists
+    if not celObject:
+      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+
+    # Update the object
+    celObject.name = updatedObjectData.name
+    celObject.ngc_designation = updatedObjectData.ngc_designation
+    celObject.type = updatedObjectData.type
+    celObject.right_ascension = updatedObjectData.right_ascension
+    celObject.declination = updatedObjectData.declination
+    celObject.apparent_magnitude = updatedObjectData.apparent_magnitude
+    celObject.constellation = updatedObjectData.constellation
+
+    session.add(celObject)
+    session.commit()
+    session.refresh(celObject)
+    return celObject
 
 # ToDo DELETE endpoint for deleting celestial objects
