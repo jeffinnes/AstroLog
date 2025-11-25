@@ -8,21 +8,28 @@ from schemas import Celestial_Object
 load_dotenv()
 
 dbConnectionURL = os.getenv('db_url')
+
+if dbConnectionURL is None:
+  raise Exception('Database URL was not found. Please provide the url as "db_url" in the .env file.')
+
+# Create the database connection
 engine = create_engine(dbConnectionURL, echo=True)
 
 def createDBandTables():
   SQLModel.metadata.create_all(engine)
 
-app = FastAPI(
-  title='Astro Log API',
-  description='The Astro Log API facilitates data handling between the database and the Frontend.',
-  version='1.0.0'
-)
-
+# Use the context manager to create the DB and tables during startup
 @asynccontextmanager
 async def lifespan(app: FastAPI):
   createDBandTables()
   yield
+
+app = FastAPI(
+  title='Astro Log API',
+  description='The Astro Log API facilitates data handling between the database and the Frontend.',
+  version='1.0.0',
+  lifespan=lifespan
+)
 
 @app.get('/', tags=['root'], name='Root')
 def getRoot():
@@ -36,5 +43,5 @@ def getHelloWorld():
 def getAllObjects():
   with Session(engine) as session:
     statement = select(Celestial_Object)
-    results = session.exec(statement)
+    results = session.exec(statement).all()
     return results
