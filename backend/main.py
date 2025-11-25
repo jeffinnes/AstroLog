@@ -35,18 +35,22 @@ app = FastAPI(
 def getRoot():
   return {'message': 'I am here...'}
 
-@app.get('/hello-world', tags=['test'], name='Hello World', description='Get a "Hello World" response.')
-def getHelloWorld():
-  return {'message':'Hello World'}
-
-@app.get('/objects', tags=['Celestial Objects'], name='Get Celestial Objects', description='Returns a list of all Celestial Objects in the database. (Not an exaustive list of all known objects)')
+# Endpoint to get all celestial objects
+@app.get('/objects',
+         tags=['Celestial Objects'],
+         name='Get Celestial Objects',
+         description='Returns a list of all Celestial Objects in the database. (Not an exaustive list of all known objects)')
 def getAllObjects():
   with Session(engine) as session:
     statement = select(Celestial_Object)
     results = session.exec(statement).all()
     return results
-  
-@app.get('/objects/{object_id}', tags=['Celestial Objects'], name='Get Celestial Object by ID', description='Returns a Celestial Object from the database if one exists with matching ID')
+
+# Endpoint to get one celestial object by ID
+@app.get('/objects/{object_id}',
+         tags=['Celestial Objects'],
+         name='Get Celestial Object by ID',
+         description='Returns a Celestial Object from the database if one exists with matching ID')
 def getOneObject(object_id):
   with Session(engine) as session:
     statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
