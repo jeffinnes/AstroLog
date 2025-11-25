@@ -57,8 +57,8 @@ def getOneObject(object_id):
     results = session.exec(statement).all()
     return results
 
-# ToDo POST endpoint for creating celestial objects
-@app.put('/objects/add',
+# POST endpoint for creating celestial objects
+@app.post('/objects/add',
          status_code = 201,
          tags = ['Celestial Objects'],
          name = 'Add New Celestial Object',
