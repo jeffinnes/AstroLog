@@ -45,3 +45,10 @@ def getAllObjects():
     statement = select(Celestial_Object)
     results = session.exec(statement).all()
     return results
+  
+@app.get('/objects/{object_id}', tags=['Celestial Objects'], name='Get Celestial Object by ID', description='Returns a Celestial Object from the database if one exists with matching ID')
+def getOneObject(object_id):
+  with Session(engine) as session:
+    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    results = session.exec(statement).all()
+    return results
