@@ -114,3 +114,21 @@ def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object,):
     return celObject
 
 # ToDo DELETE endpoint for deleting celestial objects
+@app.delete('/objects/{object_id}',
+            status_code=204,
+            tags = ['Celestial Objects'],
+            name = 'Delete a Celestial Object',
+            description = 'Deletes a Celestial Object from the database (not the universe) with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+def deleteObjectRecord(object_id: int):
+  with Session(engine) as session:
+    # Select the object from the database
+    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    celObject = session.exec(statement).first()
+
+    # Check that the object to delete exists
+    if not celObject:
+      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+
+    # Delete the selected object
+    session.delete(celObject)
+    session.commit()
