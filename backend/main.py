@@ -192,6 +192,31 @@ def addObservation(newObservationData: Observation_Input) -> list[Observation]:
     observations = session.exec(statement).all()
     return list(observations)
     
-# ToDo Update Observation
+# Update Observation
+@app.put('/observations',
+         tags = ['Observations'],
+         name = 'Update an Observation record',
+         description = 'Updates the Celestial Object record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+def updateObservation(updatedObservation: Observation) -> Observation:
+  with Session(engine) as session:
+    statement = select(Observation).where(Observation.id == updatedObservation.id)
+    observationRecord = session.exec(statement).first()
+
+    if not observationRecord:
+      raise HTTPException(status_code = 404, detail = 'Observation record not found')
+
+    observationRecord.observation_date = updatedObservation.observation_date
+    observationRecord.location_name = updatedObservation.location_name
+    observationRecord.latitude = updatedObservation.latitude
+    observationRecord.longitude = updatedObservation.longitude
+    observationRecord.seeing_conditions = updatedObservation.seeing_conditions
+    observationRecord.equipment = updatedObservation.equipment
+    observationRecord.notes = updatedObservation.notes
+    observationRecord.celestial_obj_id = updatedObservation.celestial_obj_id
+
+    session.add(observationRecord)
+    session.commit()
+    session.refresh(observationRecord)
+    return observationRecord
 
 # ToDo Delete Observation
