@@ -24,6 +24,7 @@ class Observation_Input(SQLModel):
   seeing_conditions: str | None
   equipment: str | None
   notes: str | None
+  celestial_obj_id: int
 
 class Observation(Observation_Input, table = True):
   id: int | None = Field(default = None, primary_key = True)
