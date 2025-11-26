@@ -31,7 +31,7 @@ app = FastAPI(
   lifespan=lifespan
 )
 
-@app.get('/', tags=['root'], name='Root')
+@app.get('/', tags=['Hello World'], name='Root')
 def getRoot():
   return {'message': 'I am here...'}
 
@@ -43,8 +43,8 @@ def getRoot():
 def getAllObjects():
   with Session(engine) as session:
     statement = select(Celestial_Object)
-    results = session.exec(statement).all()
-    return results
+    celObjects = session.exec(statement).all()
+    return celObjects
 
 # Endpoint to get one celestial object by ID
 # Note the type hint in the function def tells FastAPI what is expected and enables automatic conversion
@@ -55,21 +55,23 @@ def getAllObjects():
 def getOneObject(object_id: int):
   with Session(engine) as session:
     statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
-    results = session.exec(statement).all()
-    return results
+    celObject = session.exec(statement).first()
+    return celObject
 
-# POST endpoint for creating celestial objects
-@app.post('/objects/add',
+# Endpoint for creating celestial objects
+@app.post('/objects',
          status_code = 201,
          tags = ['Celestial Objects'],
          name = 'Add New Celestial Object',
          description = 'Saves a new Celestial Object record to the database. If an object with the same NGC designation already exists it will return a 422 Unprocessable Content error.')
-def addNewObjectRecord(newObject: Celestial_Object, response: Response):
+def addNewObjectRecord(newObject: Celestial_Object):
   # Check for existing objext with thie NGC designation
   with Session(engine) as session:
     statement = select(Celestial_Object).where(Celestial_Object.ngc_designation == newObject.ngc_designation)
-    results = session.exec(statement).all()
-    if len(results) > 0:
+    existingCelObject = session.exec(statement).first()
+
+    # If an object with this NGC designation exist raise the error
+    if existingCelObject:
       raise HTTPException(status_code = 422, detail = 'An object with this NGC Designation already exists')
 
   # Conflicting object not found, save the new one to the DB
@@ -80,12 +82,16 @@ def addNewObjectRecord(newObject: Celestial_Object, response: Response):
                                         declination = newObject.declination,
                                         apparent_magnitude = newObject.apparent_magnitude,
                                         constellation = newObject.constellation)
-  with Session(engine) as session:
-    session.add(newCelestialObject)
-    session.commit()
-    return
+  
+  # Save the new celestial object to the database
+  session.add(newCelestialObject)
+  session.commit()
 
-# ToDo PUT endpoint for updating celestial objects
+  # Fetch the new object to provide in the response (we can reuse the statement from earlier)
+  celObject = session.exec(statement).first()
+  return celObject
+
+# Endpoint for updating celestial objects
 @app.put('/objects/{object_id}',
          tags = ['Celestial Objects'],
          name = 'Update Existing Celestial Object',
@@ -113,7 +119,7 @@ def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object,):
     session.refresh(celObject)
     return celObject
 
-# ToDo DELETE endpoint for deleting celestial objects
+# Endpoint for deleting celestial objects
 @app.delete('/objects/{object_id}',
             status_code=204,
             tags = ['Celestial Objects'],
