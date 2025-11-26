@@ -193,13 +193,13 @@ def addObservation(newObservationData: Observation_Input) -> list[Observation]:
     return list(observations)
     
 # Update Observation
-@app.put('/observations',
+@app.put('/observations/{id}',
          tags = ['Observations'],
          name = 'Update an Observation record',
-         description = 'Updates the Celestial Object record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
-def updateObservation(updatedObservation: Observation) -> Observation:
+         description = 'Updates the Observation record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+def updateObservation(updatedObservation: Observation_Input, id: int) -> Observation:
   with Session(engine) as session:
-    statement = select(Observation).where(Observation.id == updatedObservation.id)
+    statement = select(Observation).where(Observation.id == id)
     observationRecord = session.exec(statement).first()
 
     if not observationRecord:
