@@ -50,13 +50,13 @@ def getAllObjects() -> list[Celestial_Object]:
 
 # Endpoint to get one celestial object by ID
 # Note the type hint in the function def tells FastAPI what is expected and enables automatic conversion
-@app.get('/objects/{object_id}',
+@app.get('/objects/{id}',
          tags = ['Celestial Objects'],
          name = 'Get Celestial Object by ID',
          description = 'Returns a Celestial Object from the database if one exists with matching ID')
-def getOneObject(object_id: int) -> Celestial_Object:
+def getOneObject(id: int) -> Celestial_Object:
   with Session(engine) as session:
-    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    statement = select(Celestial_Object).where(Celestial_Object.id == id)
     celObject = session.exec(statement).first()
 
     if celObject:
@@ -106,13 +106,13 @@ def addNewObjectRecord(newObject: Celestial_Object_Input) -> Celestial_Object:
 
 
 # Endpoint for updating celestial objects
-@app.put('/objects/{object_id}',
+@app.put('/objects/{id}',
          tags = ['Celestial Objects'],
          name = 'Update Existing Celestial Object',
          description = 'Updates the Celestial Object record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
-def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object_Input) -> Celestial_Object:
+def updateObjectRecord(id: int, updatedObjectData: Celestial_Object_Input) -> Celestial_Object:
   with Session(engine) as session:
-    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    statement = select(Celestial_Object).where(Celestial_Object.id == id)
     celObject = session.exec(statement).first()
 
     # Check that the object to update exists
@@ -134,15 +134,15 @@ def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object_Input
     return celObject
 
 # Endpoint for deleting celestial objects
-@app.delete('/objects/{object_id}',
+@app.delete('/objects/{id}',
             status_code=204,
             tags = ['Celestial Objects'],
             name = 'Delete a Celestial Object',
             description = 'Deletes a Celestial Object from the database (not the universe) with the matching ID. If an object with this ID does not exist it will return a 404 error.')
-def deleteObjectRecord(object_id: int) -> None:
+def deleteObjectRecord(id: int) -> None:
   with Session(engine) as session:
     # Select the object from the database
-    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    statement = select(Celestial_Object).where(Celestial_Object.id == id)
     celObject = session.exec(statement).first()
 
     # Check that the object to delete exists
@@ -161,9 +161,9 @@ def deleteObjectRecord(object_id: int) -> None:
          tags = ['Observations'],
          name = 'Get all Observations for Celestial Object',
          description = 'Get all Observations for the Celestial Object indicated in the query parameter')
-def getObservations(object_id: int) -> list[Observation]:
+def getObservations(id: int) -> list[Observation]:
    with Session(engine) as session:
-     statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == object_id)
+     statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == id)
      observations = session.exec(statement).all()
      return list(observations)
 
