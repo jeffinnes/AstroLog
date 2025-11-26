@@ -166,11 +166,32 @@ def getObservations(object_id: int) -> list[Observation]:
      statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == object_id)
      observations = session.exec(statement).all()
      return list(observations)
-     
-# ToDo Get one Observation by ID
 
-# ToDo Add Observation record
+# Add Observation record
+@app.post('/observations',
+         tags = ['Observations'],
+         name = 'Get all Observations for Celestial Object',
+         description = 'Get all Observations for the Celestial Object indicated in the query parameter')
+def addObservation(newObservationData: Observation_Input) -> list[Observation]:
+  with Session(engine) as session:
+    newObservation = Observation(
+      observation_date = newObservationData.observation_date,
+      location_name = newObservationData.location_name,
+      latitude = newObservationData.latitude,
+      longitude = newObservationData.longitude,
+      seeing_conditions = newObservationData.seeing_conditions,
+      equipment = newObservationData.equipment,
+      notes = newObservationData.notes,
+      celestial_obj_id = newObservationData.celestial_obj_id
+    )
 
+    session.add(newObservation)
+    session.commit()
+
+    statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == newObservationData.celestial_obj_id)
+    observations = session.exec(statement).all()
+    return list(observations)
+    
 # ToDo Update Observation
 
 # ToDo Delete Observation
