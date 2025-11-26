@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException 
 from sqlmodel import SQLModel, Session, create_engine, select
-from schemas import Celestial_Object, Celestial_Object_Input
+from schemas import Celestial_Object, Celestial_Object_Input, Observation_Input, Observation
 
 load_dotenv()
 
@@ -35,6 +35,7 @@ app = FastAPI(
 def getRoot():
   return {'message': 'I am here...'}
 
+# CELESTIAL OBJECT CRUD ENDPOINTS
 # Endpoint to get all celestial objects
 @app.get('/objects',
          tags = ['Celestial Objects'],
@@ -152,3 +153,24 @@ def deleteObjectRecord(object_id: int) -> None:
     session.delete(celObject)
     session.commit()
     return None
+  
+
+# OBSERVATION CRUD ENDPOINTS
+# Get all Observations for indicated Celestial Object
+@app.get('/observations',
+         tags = ['Observations'],
+         name = 'Get all Observations for Celestial Object',
+         description = 'Get all Observations for the Celestial Object indicated in the query parameter')
+def getObservations(object_id: int) -> list[Observation]:
+   with Session(engine) as session:
+     statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == object_id)
+     observations = session.exec(statement).all()
+     return list(observations)
+     
+# ToDo Get one Observation by ID
+
+# ToDo Add Observation record
+
+# ToDo Update Observation
+
+# ToDo Delete Observation
