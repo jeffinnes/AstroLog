@@ -1,9 +1,9 @@
 import os
 from dotenv import load_dotenv
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException 
 from sqlmodel import SQLModel, Session, create_engine, select
-from schemas import Celestial_Object
+from schemas import Celestial_Object, Celestial_Object_Input
 
 load_dotenv()
 
@@ -31,28 +31,124 @@ app = FastAPI(
   lifespan=lifespan
 )
 
-@app.get('/', tags=['root'], name='Root')
+@app.get('/', tags=['Hello World'], name='Root')
 def getRoot():
   return {'message': 'I am here...'}
 
 # Endpoint to get all celestial objects
 @app.get('/objects',
-         tags=['Celestial Objects'],
-         name='Get Celestial Objects',
-         description='Returns a list of all Celestial Objects in the database. (Not an exaustive list of all known objects)')
-def getAllObjects():
+         tags = ['Celestial Objects'],
+         name = 'Get Celestial Objects',
+         description = 'Returns a list of all Celestial Objects in the database. (Not an exaustive list of all known objects)')
+def getAllObjects() -> list[Celestial_Object]:
   with Session(engine) as session:
     statement = select(Celestial_Object)
-    results = session.exec(statement).all()
-    return results
+    celObjects = session.exec(statement).all()
+    return list(celObjects)
+
 
 # Endpoint to get one celestial object by ID
+# Note the type hint in the function def tells FastAPI what is expected and enables automatic conversion
 @app.get('/objects/{object_id}',
-         tags=['Celestial Objects'],
-         name='Get Celestial Object by ID',
-         description='Returns a Celestial Object from the database if one exists with matching ID')
-def getOneObject(object_id):
+         tags = ['Celestial Objects'],
+         name = 'Get Celestial Object by ID',
+         description = 'Returns a Celestial Object from the database if one exists with matching ID')
+def getOneObject(object_id: int) -> Celestial_Object:
   with Session(engine) as session:
     statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
-    results = session.exec(statement).all()
-    return results
+    celObject = session.exec(statement).first()
+
+    if celObject:
+      return celObject
+    else:
+      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+
+
+# Endpoint for creating celestial objects
+@app.post('/objects',
+         status_code = 201,
+         tags = ['Celestial Objects'],
+         name = 'Add New Celestial Object',
+         description = 'Saves a new Celestial Object record to the database. If an object with the same NGC designation already exists it will return a 422 Unprocessable Content error.')
+def addNewObjectRecord(newObject: Celestial_Object_Input) -> Celestial_Object:
+  # Check for existing objext with thie NGC designation
+  with Session(engine) as session:
+    statement = select(Celestial_Object).where(Celestial_Object.ngc_designation == newObject.ngc_designation)
+    existingCelObject = session.exec(statement).first()
+
+    # If an object with this NGC designation exist raise the error
+    if existingCelObject:
+      raise HTTPException(status_code = 422, detail = 'An object with this NGC Designation already exists')
+
+  # Conflicting object not found, save the new one to the DB
+  newCelestialObject = Celestial_Object(name = newObject.name,
+                                        ngc_designation = newObject.ngc_designation,
+                                        type = newObject.type,
+                                        right_ascension = newObject.right_ascension,
+                                        declination = newObject.declination,
+                                        apparent_magnitude = newObject.apparent_magnitude,
+                                        constellation = newObject.constellation)
+  
+  # Save the new celestial object to the database
+  session.add(newCelestialObject)
+  session.commit()
+
+  # Fetch the new object to provide in the response (we can reuse the statement from earlier)
+  celObject = session.exec(statement).first()
+
+  # We should only hit the happy path here or SQLModel would have raised an error
+  # But we will make the check to keep the types happy
+  if celObject:
+    return celObject
+  else:
+    raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+
+
+# Endpoint for updating celestial objects
+@app.put('/objects/{object_id}',
+         tags = ['Celestial Objects'],
+         name = 'Update Existing Celestial Object',
+         description = 'Updates the Celestial Object record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object_Input) -> Celestial_Object:
+  with Session(engine) as session:
+    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    celObject = session.exec(statement).first()
+
+    # Check that the object to update exists
+    if not celObject:
+      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+
+    # Update the object
+    celObject.name = updatedObjectData.name
+    celObject.ngc_designation = updatedObjectData.ngc_designation
+    celObject.type = updatedObjectData.type
+    celObject.right_ascension = updatedObjectData.right_ascension
+    celObject.declination = updatedObjectData.declination
+    celObject.apparent_magnitude = updatedObjectData.apparent_magnitude
+    celObject.constellation = updatedObjectData.constellation
+
+    session.add(celObject)
+    session.commit()
+    session.refresh(celObject)
+    return celObject
+
+# Endpoint for deleting celestial objects
+@app.delete('/objects/{object_id}',
+            status_code=204,
+            tags = ['Celestial Objects'],
+            name = 'Delete a Celestial Object',
+            description = 'Deletes a Celestial Object from the database (not the universe) with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+def deleteObjectRecord(object_id: int) -> None:
+  with Session(engine) as session:
+    # Select the object from the database
+    statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
+    celObject = session.exec(statement).first()
+
+    # Check that the object to delete exists
+    if not celObject:
+      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+
+    # Delete the selected object
+    session.delete(celObject)
+    session.commit()
+    return None
