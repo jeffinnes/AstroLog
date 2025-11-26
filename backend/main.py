@@ -219,4 +219,22 @@ def updateObservation(updatedObservation: Observation_Input, id: int) -> Observa
     session.refresh(observationRecord)
     return observationRecord
 
-# ToDo Delete Observation
+# Delete Observation
+@app.delete('/observations/{id}',
+         tags = ['Observations'],
+         name = 'Delete an Observation record',
+         description = 'Deletes the Observation record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+def deleteObservation(id: int) -> None:
+  with Session(engine) as session:
+    # Select the object from the database
+    statement = select(Observation).where(Observation.id == id)
+    observationRecord = session.exec(statement).first()
+
+    # Check that the object to delete exists
+    if not observationRecord:
+      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+
+    # Delete the selected object
+    session.delete(observationRecord)
+    session.commit()
+    return None
