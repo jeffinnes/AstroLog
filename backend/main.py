@@ -170,8 +170,8 @@ def getObservations(object_id: int) -> list[Observation]:
 # Add Observation record
 @app.post('/observations',
          tags = ['Observations'],
-         name = 'Get all Observations for Celestial Object',
-         description = 'Get all Observations for the Celestial Object indicated in the query parameter')
+         name = 'Add a new observation for Celestial Object',
+         description = 'Add a new Observation for the Celestial Object indicated in the POST body')
 def addObservation(newObservationData: Observation_Input) -> list[Observation]:
   with Session(engine) as session:
     newObservation = Observation(
