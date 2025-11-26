@@ -10,9 +10,6 @@ class Celestial_Object_Input(SQLModel):
   apparent_magnitude: float
   constellation: str | None = None
 
-class Celestial_Object_Output(Celestial_Object_Input):
-  id: int
-
 class Celestial_Object(Celestial_Object_Input, table=True):
   id: int | None = Field(default=None, primary_key=True)
   
