@@ -1,9 +1,9 @@
 import os
 from dotenv import load_dotenv
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Response, HTTPException
+from fastapi import FastAPI, HTTPException
 from sqlmodel import SQLModel, Session, create_engine, select
-from schemas import Celestial_Object
+from schemas import Celestial_Object, Celestial_Object_Output, Celestial_Object_Input
 
 load_dotenv()
 
@@ -64,7 +64,7 @@ def getOneObject(object_id: int):
          tags = ['Celestial Objects'],
          name = 'Add New Celestial Object',
          description = 'Saves a new Celestial Object record to the database. If an object with the same NGC designation already exists it will return a 422 Unprocessable Content error.')
-def addNewObjectRecord(newObject: Celestial_Object):
+def addNewObjectRecord(newObject: Celestial_Object_Input):
   # Check for existing objext with thie NGC designation
   with Session(engine) as session:
     statement = select(Celestial_Object).where(Celestial_Object.ngc_designation == newObject.ngc_designation)
@@ -96,7 +96,7 @@ def addNewObjectRecord(newObject: Celestial_Object):
          tags = ['Celestial Objects'],
          name = 'Update Existing Celestial Object',
          description = 'Updates the Celestial Object record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
-def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object,):
+def updateObjectRecord(object_id: int, updatedObjectData: Celestial_Object_Input,):
   with Session(engine) as session:
     statement = select(Celestial_Object).where(Celestial_Object.id == object_id)
     celObject = session.exec(statement).first()
