@@ -41,9 +41,9 @@ def getRoot():
          tags = ['Celestial Objects'],
          name = 'Get Celestial Objects',
          description = 'Returns a list of all Celestial Objects in the database. (Not an exaustive list of all known objects)')
-def getAllObjects() -> list[Celestial_Object]:
+def getAllObjects(limit: int, offset: int) -> list[Celestial_Object]:
   with Session(engine) as session:
-    statement = select(Celestial_Object)
+    statement = select(Celestial_Object).limit(limit).offset(offset)
     celObjects = session.exec(statement).all()
     return list(celObjects)
 
