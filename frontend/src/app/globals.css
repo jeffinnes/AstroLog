@@ -16,13 +16,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 1.5rem;
   grid-template-areas:
     "header header header"
-    "nav main main";
-}
-
-main {
-  grid-area: main;
+    "nav content content";
 }
 
 a {
