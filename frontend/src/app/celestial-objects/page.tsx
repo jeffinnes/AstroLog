@@ -53,7 +53,9 @@ export default async function CelestialObjectsPage({
               return (
                 <tr key={celObject.id}>
                   <td className={styles.objectsCell}>
-                    {celObject.ngc_designation}
+                    <Link href={`/celestial-objects/${celObject.id}`}>
+                      {celObject.ngc_designation}
+                    </Link>
                   </td>
                   <td className={styles.objectsCell}>{celObject.name}</td>
                   <td className={styles.objectsCell}>{celObject.type}</td>
