@@ -11,7 +11,7 @@ export default function Navbar() {
             <Link href={"/"}>Home</Link>
           </li>
           <li>
-            <Link href={"/"}>Celestial Objects</Link>
+            <Link href={"/celestial-objects"}>Celestial Objects</Link>
           </li>
           <li>
             <Link href={"/"}>Submit New Observation</Link>
