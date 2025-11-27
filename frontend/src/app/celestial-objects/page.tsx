@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import styles from "./page.module.css";
 
 import { getCelestialObjects } from "@/actions/apiInteractions";
@@ -15,15 +16,20 @@ export default async function CelestialObjectsPage({
 }) {
   const limit = 5; // In a real app this would be user configurable, set to five to force pagination for demo.
   let offset = 0;
-  let page = (await searchParams).page;
+  let page = 1; // Starting at 1 instead of 0 for user experience
 
-  if (!page) {
-    page = "0";
+  const pageParam = (await searchParams).page;
+
+  if (pageParam && !Array.isArray(pageParam)) {
+    page = parseInt(pageParam);
+
+    // If the user hard coded a value lower than 1 or a non-int, set the page number to 1
+    if (page < 1) {
+      page = 1;
+    }
   }
 
-  if (!Array.isArray(page)) {
-    offset = limit * parseInt(page);
-  }
+  offset = limit * (page - 1);
 
   const celestialObjects = await getCelestialObjects(limit, offset);
 
@@ -46,15 +52,28 @@ export default async function CelestialObjectsPage({
             {celestialObjects.map((celObject) => {
               return (
                 <tr key={celObject.id}>
-                  <td>{celObject.ngc_designation}</td>
-                  <td>{celObject.name}</td>
-                  <td>{celObject.type}</td>
-                  <td>{celObject.constellation}</td>
+                  <td className={styles.objectsCell}>
+                    {celObject.ngc_designation}
+                  </td>
+                  <td className={styles.objectsCell}>{celObject.name}</td>
+                  <td className={styles.objectsCell}>{celObject.type}</td>
+                  <td className={styles.objectsCell}>
+                    {celObject.constellation}
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
+        <div className={styles.paginationControls}>
+          {page > 1 && (
+            <Link href={`/celestial-objects?page=${page - 1}`}>Previous</Link>
+          )}
+          <p className={styles.pageIndicator}>Page: {page}</p>
+          {celestialObjects.length >= limit && (
+            <Link href={`/celestial-objects?page=${page + 1}`}>Next</Link>
+          )}
+        </div>
       </main>
     </div>
   );
