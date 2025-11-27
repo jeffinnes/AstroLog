@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Card from "@/app/components/ui/card/Card";
+import Card from "@/components/ui/card/Card";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
