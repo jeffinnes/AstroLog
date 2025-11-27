@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./reset.css";
 import "./globals.css";
+import Navbar from "@/app/components/ui/navbar/Navbar";
+import Header from "@/app/components/ui/header/Header";
 
 const montserratSans = Montserrat({
   variable: "--font-Montserrat-sans",
@@ -20,7 +22,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en'>
-      <body className={`${montserratSans.variable}`}>{children}</body>
+      <body className={`${montserratSans.variable}`}>
+        <Header />
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }

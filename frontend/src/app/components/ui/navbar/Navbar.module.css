@@ -1,0 +1,14 @@
+.nav {
+  grid-area: nav;
+  display: flex;
+  width: fit-content;
+  min-width: max-content;
+}
+
+.navList {
+  grid-column: 1 / -1;
+}
+
+.nav > div {
+  min-height: 100vh;
+}
