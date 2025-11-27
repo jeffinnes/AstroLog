@@ -1,5 +1,5 @@
 # Environment Variable Files
-*.env
+.env*
 
 # Caches
 __pycache__
