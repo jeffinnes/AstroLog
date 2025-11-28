@@ -5,10 +5,12 @@
   min-width: max-content;
 }
 
-.navList {
+.navTitle {
   grid-column: 1 / -1;
 }
 
-.nav > div {
-  min-height: 100vh;
+.navList {
+  grid-column: 1 / -1;
+  padding-inline-start: 0;
+  list-style: none;
 }

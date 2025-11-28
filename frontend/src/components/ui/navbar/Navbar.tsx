@@ -6,15 +6,13 @@ export default function Navbar() {
   return (
     <nav className={styles.nav}>
       <Card>
+        <h2 className={styles.navTitle}>Navigation</h2>
         <ul className={styles.navList}>
           <li>
             <Link href={"/"}>Home</Link>
           </li>
           <li>
             <Link href={"/celestial-objects"}>Celestial Objects</Link>
-          </li>
-          <li>
-            <Link href={"/"}>Submit New Observation</Link>
           </li>
         </ul>
       </Card>
