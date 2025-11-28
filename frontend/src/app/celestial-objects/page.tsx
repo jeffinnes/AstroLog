@@ -58,7 +58,12 @@ export default async function CelestialObjectsPage({
                       {celObject.ngc_designation}
                     </Link>
                   </td>
-                  <td className={styles.objectsCell}>{celObject.name}</td>
+                  <td className={styles.objectsCell}>
+                    <Link
+                      href={`/celestial-objects/${celObject.id}?callbackPage=${page}`}>
+                      {celObject.name}
+                    </Link>
+                  </td>
                   <td className={styles.objectsCell}>{celObject.type}</td>
                   <td className={styles.objectsCell}>
                     {celObject.constellation}
