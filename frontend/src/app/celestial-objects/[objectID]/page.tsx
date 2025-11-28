@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Card from "@/components/ui/card/Card";
+import Card from "@/app/_components/ui/card/Card";
 import styles from "./page.module.css";
 
 import { getCelestialObjectDetails } from "@/actions/apiInteractions";

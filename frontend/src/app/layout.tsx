@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./reset.css";
 import "./globals.css";
-import Navbar from "@/components/ui/navbar/Navbar";
-import Header from "@/components/ui/header/Header";
+import Navbar from "@/app/_components/ui/navbar/Navbar";
+import Header from "@/app/_components/ui/header/Header";
 
 const montserratSans = Montserrat({
   variable: "--font-Montserrat-sans",

@@ -1,4 +1,4 @@
-import Card from "@/components/ui/card/Card";
+import Card from "@/app/_components/ui/card/Card";
 import styles from "./Header.module.css";
 
 export default function Header() {
