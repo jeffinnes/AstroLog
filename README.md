@@ -26,6 +26,18 @@ Activate on Windows:
 
 `.venv\Scripts\activate`
 
+### Environment Variables
+
+#### Backend
+
+1. Create a `.env` file in `/backend`
+2. Add a `db_url` variable and set it equal to your PostgreSQL connection string
+
+### Frontend
+
+1. Create a `.env` file in `/frontend`
+2. Add a `api_url` variable and set it equal to `http://localhost:8000`. Adjust as needed to match the domain & port you are running the backend under.
+
 ## Start the Backend
 
 From the root of the project, run:
