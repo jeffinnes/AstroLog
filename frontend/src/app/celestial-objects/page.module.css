@@ -1,0 +1,16 @@
+.page {
+  grid-area: content;
+}
+
+.objectsCell {
+  padding: 0rem 0.5rem;
+  border-bottom: 1px solid black;
+}
+
+.paginationControls {
+  display: flex;
+}
+
+.pageIndicator {
+  margin: 0 1rem;
+}

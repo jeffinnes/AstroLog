@@ -1,0 +1,16 @@
+.nav {
+  grid-area: nav;
+  display: flex;
+  width: fit-content;
+  min-width: max-content;
+}
+
+.navTitle {
+  grid-column: 1 / -1;
+}
+
+.navList {
+  grid-column: 1 / -1;
+  padding-inline-start: 0;
+  list-style: none;
+}

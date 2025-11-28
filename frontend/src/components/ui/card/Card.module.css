@@ -1,0 +1,9 @@
+.card {
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px 5px rgba(20, 20, 20, 0.1);
+  background-color: rgb(255, 255, 255);
+  display: grid;
+  align-self: start;
+  grid-template-columns: repeat(12, 1fr);
+}
