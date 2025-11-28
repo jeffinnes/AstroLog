@@ -1,0 +1,32 @@
+.page {
+  grid-area: content;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.label {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.informationWrapper,
+.locationWrappers,
+.observationSectionWrapper {
+  grid-column: span 6;
+}
+
+.logWrapper {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.observation {
+  border-bottom: 1px black dashed;
+  padding-bottom: 1rem;
+}
