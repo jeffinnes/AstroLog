@@ -12,10 +12,13 @@ export const metadata: Metadata = {
 
 export default async function CelestialObjectsDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ objectID: number }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { objectID } = await params;
+  const callbackPage = (await searchParams).callbackPage;
 
   const { celestialObjectDetail, observations } =
     await getCelestialObjectDetails(objectID);
@@ -24,6 +27,12 @@ export default async function CelestialObjectsDetailPage({
     <div className={styles.page}>
       <main className={styles.main}>
         <h2>Celestial Object Detail Info</h2>
+        <Link
+          href={
+            callbackPage
+              ? `/celestial-objects?page=${callbackPage}`
+              : `/celestial-objects`
+          }>{`< back`}</Link>
         <Card>
           <div className={styles.informationWrapper}>
             <h3>Information</h3>
