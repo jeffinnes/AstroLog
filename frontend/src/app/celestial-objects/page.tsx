@@ -38,6 +38,8 @@ export default async function CelestialObjectsPage({
       <main className={styles.main}>
         <h2>Celestial Objects</h2>
 
+        <Link href={`/celestial-objects/add-new`}>Add New Object</Link>
+
         <table>
           <thead>
             <tr>
@@ -54,13 +56,13 @@ export default async function CelestialObjectsPage({
                 <tr key={celObject.id}>
                   <td className={styles.objectsCell}>
                     <Link
-                      href={`/celestial-objects/${celObject.id}?callbackPage=${page}`}>
+                      href={`/celestial-objects/detail/${celObject.id}?callbackPage=${page}`}>
                       {celObject.ngc_designation}
                     </Link>
                   </td>
                   <td className={styles.objectsCell}>
                     <Link
-                      href={`/celestial-objects/${celObject.id}?callbackPage=${page}`}>
+                      href={`/celestial-objects/detail/${celObject.id}?callbackPage=${page}`}>
                       {celObject.name}
                     </Link>
                   </td>
