@@ -11,8 +11,10 @@ import { redirect } from "next/navigation";
 
 export default function CelestialObjectsForm({
   celestialObject,
+  callbackPage,
 }: {
   celestialObject?: CelestialObject;
+  callbackPage?: string;
 }) {
   if (celestialObject) {
     console.log(celestialObject);
@@ -22,10 +24,10 @@ export default function CelestialObjectsForm({
     "use server";
     const apiUrl = process.env.api_url;
 
-    try {
-      // Normally I would do server & client side validation using Yup
-      if (celestialObject) {
-        // Update an existing object's data
+    // Normally I would do server & client side validation using Yup
+    if (celestialObject) {
+      // Update an existing object's data
+      try {
         const result = await fetch(`${apiUrl}/objects/${celestialObject.id}`, {
           method: "PUT",
           headers: {
@@ -41,8 +43,28 @@ export default function CelestialObjectsForm({
             constellation: formData.get("constellation"),
           }),
         });
-      } else {
-        // Send the new object's data
+
+        if (!result.ok) {
+          throw new Error(
+            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")} and DB ID of ${celestialObject.id}`
+          );
+        }
+      } catch (error) {
+        console.log(error);
+      }
+
+      // Remember, Next uses an error internally to handle the redirect
+      // so this cannot go inside the try block
+      if (callbackPage) {
+        redirect(
+          `/celestial-objects/detail/${celestialObject.id}?callbackPage=${callbackPage}`
+        );
+      }
+
+      redirect(`/celestial-objects/detail/${celestialObject.id}`);
+    } else {
+      // Send the new object's data
+      try {
         const result = await fetch(`${apiUrl}/objects`, {
           method: "POST",
           headers: {
@@ -58,9 +80,19 @@ export default function CelestialObjectsForm({
             constellation: formData.get("constellation"),
           }),
         });
+
+        if (!result.ok) {
+          throw new Error(
+            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")}`
+          );
+        }
+      } catch (error) {
+        console.log(error);
       }
-    } catch (error) {
-      console.log(error);
+
+      // Remember, Next uses an error internally to handle the redirect
+      // so this cannot go inside the try block
+      redirect(`/celestial-objects`);
     }
   }
 
