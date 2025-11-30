@@ -1,25 +1,13 @@
 import type { CelestialObject } from "@/types/sharedTypes";
 import { redirect } from "next/navigation";
 
-/* id: number;
-  ngc_designation: number;
-  name: string | null;
-  type: string;
-  right_ascension: string;
-  declination: string;
-  apparent_magnitude: number; */
-
 export default function CelestialObjectsForm({
   celestialObject,
   callbackPage,
 }: {
   celestialObject?: CelestialObject;
-  callbackPage?: string;
+  callbackPage?: string | undefined;
 }) {
-  if (celestialObject) {
-    console.log(celestialObject);
-  }
-
   async function sendObjectData(formData: FormData) {
     "use server";
     const apiUrl = process.env.api_url;
@@ -45,8 +33,9 @@ export default function CelestialObjectsForm({
         });
 
         if (!result.ok) {
+          const resBody = await result.json();
           throw new Error(
-            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")} and DB ID of ${celestialObject.id}`
+            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")} and DB ID of ${celestialObject.id}. Server Sent: ${resBody.detail.msg}`
           );
         }
       } catch (error) {
@@ -57,7 +46,7 @@ export default function CelestialObjectsForm({
       // so this cannot go inside the try block
       if (callbackPage) {
         redirect(
-          `/celestial-objects/detail/${celestialObject.id}?callbackPage=${callbackPage}`
+          `/celestial-objects/detail/${celestialObject.id}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`
         );
       }
 
@@ -82,8 +71,9 @@ export default function CelestialObjectsForm({
         });
 
         if (!result.ok) {
+          const resBody = await result.json();
           throw new Error(
-            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")}`
+            `Failed to update object with NGC Designation ${formData.get("ngcDesignation")}. Server Sent: ${resBody.detail.msg}`
           );
         }
       } catch (error) {
@@ -92,7 +82,9 @@ export default function CelestialObjectsForm({
 
       // Remember, Next uses an error internally to handle the redirect
       // so this cannot go inside the try block
-      redirect(`/celestial-objects`);
+      redirect(
+        `/celestial-objects${callbackPage ? `?callbackPage=${callbackPage}` : ""}`
+      );
     }
   }
 

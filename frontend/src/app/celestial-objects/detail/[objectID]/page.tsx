@@ -36,11 +36,7 @@ export default async function CelestialObjectsDetailPage({
         <Card>
           <div className={styles.informationWrapper}>
             <Link
-              href={
-                callbackPage
-                  ? `/celestial-objects/detail/${celestialObjectDetail.id}/update?callbackPage=${callbackPage}`
-                  : `/celestial-objects/detail/${celestialObjectDetail.id}/update`
-              }>
+              href={`/celestial-objects/detail/${celestialObjectDetail.id}/update${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Edit
             </Link>
             <h3>Information</h3>
@@ -82,7 +78,10 @@ export default async function CelestialObjectsDetailPage({
         <Card>
           <div className={styles.observationSectionWrapper}>
             <h3>Past Observations</h3>
-            <button>Log Observation</button>
+            <Link
+              href={`/celestial-objects/detail/${objectID}/observation/add-new?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
+              Log Observation
+            </Link>
 
             <div className={styles.logWrapper}>
               {observations.map((observation) => {
@@ -112,6 +111,11 @@ export default async function CelestialObjectsDetailPage({
                       <span className={styles.label}>Notes:</span>{" "}
                       {observation.notes}
                     </p>
+
+                    <Link
+                      href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
+                      Edit
+                    </Link>
                   </div>
                 );
               })}

@@ -38,7 +38,9 @@ export default async function CelestialObjectsPage({
       <main className={styles.main}>
         <h2>Celestial Objects</h2>
 
-        <Link href={`/celestial-objects/add-new`}>Add New Object</Link>
+        <Link href={`/celestial-objects/add-new?callbackPage=${page}`}>
+          Add New Object
+        </Link>
 
         <table>
           <thead>

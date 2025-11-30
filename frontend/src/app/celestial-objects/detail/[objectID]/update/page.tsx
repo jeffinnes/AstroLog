@@ -35,11 +35,7 @@ export default async function updateObjectPage({
           {celestialObjectDetail.name ? `(${celestialObjectDetail.name})` : ""}
         </h2>
         <Link
-          href={
-            callbackPage
-              ? `/celestial-objects/detail/${objectID}?callbackPage=${callbackPage}`
-              : `/celestial-objects/detail/${objectID}`
-          }>{`< back`}</Link>
+          href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>{`< back`}</Link>
         <Card>
           <CelestialObjectsForm
             celestialObject={celestialObjectDetail}
