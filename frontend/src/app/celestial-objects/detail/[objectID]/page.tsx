@@ -35,6 +35,14 @@ export default async function CelestialObjectsDetailPage({
           }>{`< back`}</Link>
         <Card>
           <div className={styles.informationWrapper}>
+            <Link
+              href={
+                callbackPage
+                  ? `/celestial-objects/detail/${celestialObjectDetail.id}/update?callbackPage=${callbackPage}`
+                  : `/celestial-objects/detail/${celestialObjectDetail.id}/update`
+              }>
+              Edit
+            </Link>
             <h3>Information</h3>
             <p>
               <span className={styles.label}>NGC Designation:</span>{" "}
