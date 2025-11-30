@@ -60,3 +60,25 @@ export async function getCelestialObjectDetails(objectID: number): Promise<{
     throw error;
   }
 }
+
+export async function getObservationDetails(
+  observationID: number
+): Promise<Observation> {
+  try {
+    const observationData = await fetch(
+      `${apiUrl}/observations/${observationID}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const observation = await observationData.json();
+
+    return observation;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
