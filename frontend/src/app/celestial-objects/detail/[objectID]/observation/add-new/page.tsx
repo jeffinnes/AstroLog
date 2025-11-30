@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Celestial Objects - Add New Observation",
 };
 
-export default async function createNewObjectPage({
+export default async function createNewObservationPage({
   params,
   searchParams,
 }: {
