@@ -82,7 +82,10 @@ export default async function CelestialObjectsDetailPage({
         <Card>
           <div className={styles.observationSectionWrapper}>
             <h3>Past Observations</h3>
-            <button>Log Observation</button>
+            <Link
+              href={`/celestial-objects/detail/${objectID}/observation/add-new?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}`}>
+              Log Observation
+            </Link>
 
             <div className={styles.logWrapper}>
               {observations.map((observation) => {
