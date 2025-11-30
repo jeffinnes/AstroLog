@@ -83,7 +83,7 @@ export default async function CelestialObjectsDetailPage({
           <div className={styles.observationSectionWrapper}>
             <h3>Past Observations</h3>
             <Link
-              href={`/celestial-objects/detail/${objectID}/observation/add-new?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}`}>
+              href={`/celestial-objects/detail/${objectID}/observation/add-new?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
               Log Observation
             </Link>
 
@@ -117,7 +117,7 @@ export default async function CelestialObjectsDetailPage({
                     </p>
 
                     <Link
-                      href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update`}>
+                      href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
                       Edit
                     </Link>
                   </div>

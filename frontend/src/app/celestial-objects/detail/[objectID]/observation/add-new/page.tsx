@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Card from "@/app/_components/ui/card/Card";
 import ObservationForm from "@/app/celestial-objects/detail/[objectID]/observation/_components/form/observationForm";
 import styles from "./page.module.css";
@@ -15,7 +16,7 @@ export default async function createNewObservationPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { objectID } = await params;
-  const { ngc, name } = await searchParams;
+  const { ngc, name, callbackPage } = await searchParams;
 
   return (
     <div className={styles.page}>
@@ -24,6 +25,14 @@ export default async function createNewObservationPage({
           Add a New Observation for Object {ngc}
           {name ? ` (${name})` : ""}
         </h2>
+
+        <Link
+          href={
+            callbackPage
+              ? `/celestial-objects/detail/${objectID}?callbackPage=${callbackPage}`
+              : `/celestial-objects/detail/${objectID}`
+          }>{`< back`}</Link>
+
         <Card>
           <ObservationForm objectId={objectID} />
         </Card>
