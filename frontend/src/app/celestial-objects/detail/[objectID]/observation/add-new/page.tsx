@@ -16,7 +16,16 @@ export default async function createNewObservationPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { objectID } = await params;
-  const { ngc, name, callbackPage } = await searchParams;
+  const { ngc, name } = await searchParams;
+
+  // Because the form is only set up to deal with a string type callbackPage,
+  // we check to see if callbackPage is an array and only use the first variable
+  // This has been deemed an acceptable solution to the typing issue because
+  // for this demo, only the user manipulating the URL would result in an array
+  let callbackPage = (await searchParams).callbackPage;
+  if (Array.isArray(callbackPage)) {
+    callbackPage = callbackPage[0];
+  }
 
   return (
     <div className={styles.page}>
@@ -30,7 +39,7 @@ export default async function createNewObservationPage({
           href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>{`< back`}</Link>
 
         <Card>
-          <ObservationForm objectId={objectID} />
+          <ObservationForm objectId={objectID} callbackPage={callbackPage} />
         </Card>
       </main>
     </div>

@@ -4,9 +4,11 @@ import { redirect } from "next/navigation";
 export default async function ObservationForm({
   observation,
   objectId,
+  callbackPage,
 }: {
   observation?: Observation;
   objectId: number;
+  callbackPage: string | undefined;
 }) {
   async function sendObservationData(formData: FormData) {
     "use server";
@@ -70,7 +72,9 @@ export default async function ObservationForm({
       }
     }
 
-    redirect(`/celestial-objects/detail/${objectId}`);
+    redirect(
+      `/celestial-objects/detail/${objectId}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`
+    );
   }
 
   return (
