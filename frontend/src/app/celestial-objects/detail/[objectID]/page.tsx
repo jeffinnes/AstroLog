@@ -115,6 +115,11 @@ export default async function CelestialObjectsDetailPage({
                       <span className={styles.label}>Notes:</span>{" "}
                       {observation.notes}
                     </p>
+
+                    <Link
+                      href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update`}>
+                      Edit
+                    </Link>
                   </div>
                 );
               })}
