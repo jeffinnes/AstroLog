@@ -76,13 +76,32 @@ export default async function ObservationForm({
   return (
     <form action={sendObservationData}>
       <label htmlFor='observationDate'>Observation Date</label>
-      <input type='date' name='observationDate' />
+      <input
+        type='date'
+        name='observationDate'
+        defaultValue={
+          observation?.observation_date ? observation.observation_date : ""
+        }
+      />
 
       <label htmlFor='locationName'>location Name</label>
-      <input type='text' name='locationName' />
+      <input
+        type='text'
+        name='locationName'
+        defaultValue={
+          observation?.location_name ? observation.location_name : ""
+        }
+      />
 
       <label htmlFor='latitude'>Latitude</label>
-      <input type='number' name='latitude' min='-90' max='90' step='0.0001' />
+      <input
+        type='number'
+        name='latitude'
+        min='-90'
+        max='90'
+        step='0.0001'
+        defaultValue={observation?.latitude ? observation.latitude : 0.0}
+      />
 
       <label htmlFor='longitude'>Longitude</label>
       <input
@@ -91,16 +110,30 @@ export default async function ObservationForm({
         min='-180'
         max='180'
         step='0.0001'
+        defaultValue={observation?.longitude ? observation.longitude : 0.0}
       />
 
       <label htmlFor='seeingConditions'>Seeing Conditions</label>
-      <input type='text' name='seeingConditions' />
+      <input
+        type='text'
+        name='seeingConditions'
+        defaultValue={
+          observation?.seeing_conditions ? observation.seeing_conditions : ""
+        }
+      />
 
       <label htmlFor='equipment'>Equipment</label>
-      <input type='text' name='equipment' />
+      <input
+        type='text'
+        name='equipment'
+        defaultValue={observation?.equipment ? observation.equipment : ""}
+      />
 
       <label htmlFor='notes'>Notes</label>
-      <textarea name='notes' />
+      <textarea
+        name='notes'
+        defaultValue={observation?.notes ? observation.notes : ""}
+      />
 
       <button type='submit'>Submit</button>
     </form>
