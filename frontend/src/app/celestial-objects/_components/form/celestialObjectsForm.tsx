@@ -33,8 +33,9 @@ export default function CelestialObjectsForm({
         });
 
         if (!result.ok) {
+          const resBody = await result.json();
           throw new Error(
-            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")} and DB ID of ${celestialObject.id}`
+            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")} and DB ID of ${celestialObject.id}. Server Sent: ${resBody.detail.msg}`
           );
         }
       } catch (error) {
@@ -70,8 +71,9 @@ export default function CelestialObjectsForm({
         });
 
         if (!result.ok) {
+          const resBody = await result.json();
           throw new Error(
-            `Failed to update object with NGC Designation ${formData.get("ngcDesignation")}`
+            `Failed to update object with NGC Designation ${formData.get("ngcDesignation")}.  Server Sent: ${resBody.detail.msg}`
           );
         }
       } catch (error) {
