@@ -167,6 +167,16 @@ def getObservations(celestial_object_id: int) -> list[Observation]:
      observations = session.exec(statement).all()
      return list(observations)
 
+# Get details for one Observation by ID
+@app.get('/observations/{id}',tags = ['Observations'],
+         name = 'Get details for one Observation',
+         description = 'Get details for one Observation by the provided ID')
+def getOneObservation(id: int) -> Observation:
+  with Session(engine) as session:
+    statement = select(Observation).where(Observation.id == id) 
+    observationRecord = session.exec(statement).first()
+    return observationRecord
+
 # Add Observation record
 @app.post('/observations',
          tags = ['Observations'],
