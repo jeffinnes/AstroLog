@@ -30,11 +30,7 @@ export default async function editObservationPage({
         </h2>
 
         <Link
-          href={
-            callbackPage
-              ? `/celestial-objects/detail/${objectID}?callbackPage=${callbackPage}`
-              : `/celestial-objects/detail/${objectID}`
-          }>{`< back`}</Link>
+          href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>{`< back`}</Link>
 
         <Card>
           <ObservationForm objectId={objectID} observation={observation} />

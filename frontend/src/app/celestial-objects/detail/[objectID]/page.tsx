@@ -36,11 +36,7 @@ export default async function CelestialObjectsDetailPage({
         <Card>
           <div className={styles.informationWrapper}>
             <Link
-              href={
-                callbackPage
-                  ? `/celestial-objects/detail/${celestialObjectDetail.id}/update?callbackPage=${callbackPage}`
-                  : `/celestial-objects/detail/${celestialObjectDetail.id}/update`
-              }>
+              href={`/celestial-objects/detail/${celestialObjectDetail.id}/update${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Edit
             </Link>
             <h3>Information</h3>
