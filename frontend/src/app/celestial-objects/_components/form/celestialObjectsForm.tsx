@@ -1,14 +1,6 @@
 import type { CelestialObject } from "@/types/sharedTypes";
 import { redirect } from "next/navigation";
 
-/* id: number;
-  ngc_designation: number;
-  name: string | null;
-  type: string;
-  right_ascension: string;
-  declination: string;
-  apparent_magnitude: number; */
-
 export default function CelestialObjectsForm({
   celestialObject,
   callbackPage,
@@ -16,10 +8,6 @@ export default function CelestialObjectsForm({
   celestialObject?: CelestialObject;
   callbackPage?: string;
 }) {
-  if (celestialObject) {
-    console.log(celestialObject);
-  }
-
   async function sendObjectData(formData: FormData) {
     "use server";
     const apiUrl = process.env.api_url;
@@ -83,7 +71,7 @@ export default function CelestialObjectsForm({
 
         if (!result.ok) {
           throw new Error(
-            `Failed to update update object with NGC Designation ${formData.get("ngcDesignation")}`
+            `Failed to update object with NGC Designation ${formData.get("ngcDesignation")}`
           );
         }
       } catch (error) {
