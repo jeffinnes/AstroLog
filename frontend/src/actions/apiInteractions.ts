@@ -61,6 +61,24 @@ export async function getCelestialObjectDetails(objectID: number): Promise<{
   }
 }
 
+export async function deleteCelestialObject(objectID: number) {
+  try {
+    const response = await fetch(`${apiUrl}/objects/${objectID}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      const errorDetail = response.json();
+      throw errorDetail;
+    }
+
+    return { success: true };
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
+
 export async function getObservationDetails(
   observationID: number
 ): Promise<Observation> {
@@ -77,6 +95,24 @@ export async function getObservationDetails(
     const observation = await observationData.json();
 
     return observation;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
+
+export async function deleteObservation(observationId: number) {
+  try {
+    const response = await fetch(`${apiUrl}/observations/${observationId}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      const errorDetail = response.json();
+      throw errorDetail;
+    }
+
+    return { success: true };
   } catch (error) {
     console.error(error);
     throw error;
