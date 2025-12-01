@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException 
-from sqlmodel import SQLModel, Session, create_engine, select
+from sqlmodel import SQLModel, Session, create_engine, select, delete
 from schemas import Celestial_Object, Celestial_Object_Input, Observation_Input, Observation
 
 load_dotenv()
@@ -149,9 +149,15 @@ def deleteObjectRecord(id: int) -> None:
     if not celObject:
       raise HTTPException(status_code = 404, detail = 'Celestial object not found')
 
+    # Delete the associated observations
+    deleteObservationsStatement = delete(Observation).where(Observation.celestial_obj_id == id)
+    deleteObservationsResult = session.exec(deleteObservationsStatement)
+    session.commit()
+
     # Delete the selected object
     session.delete(celObject)
     session.commit()
+
     return None
   
 
@@ -231,9 +237,10 @@ def updateObservation(updatedObservation: Observation_Input, id: int) -> Observa
 
 # Delete Observation
 @app.delete('/observations/{id}',
-         tags = ['Observations'],
-         name = 'Delete an Observation record',
-         description = 'Deletes the Observation record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+            status_code=204,
+            tags = ['Observations'],
+            name = 'Delete an Observation record',
+            description = 'Deletes the Observation record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
 def deleteObservation(id: int) -> None:
   with Session(engine) as session:
     # Select the object from the database
