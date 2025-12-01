@@ -1,6 +1,7 @@
 "use server";
 
 import type { CelestialObject, Observation } from "@/types/sharedTypes";
+import { redirect } from "next/navigation";
 const apiUrl = process.env.api_url;
 
 export async function getCelestialObjects(
@@ -37,9 +38,14 @@ export async function getCelestialObjectDetails(objectID: number): Promise<{
       },
     });
 
+    if (objectData.status === 404) {
+      redirect("/404");
+    }
+
     const objectDetail = await objectData.json();
 
-    // Get all observation records for the requested object
+    // Get all observation records for the requested object,
+    // it's okay if there are none so we don't redirect to 404 here
     const observationData = await fetch(
       `${apiUrl}/observations?celestial_object_id=${objectID}`,
       {
@@ -68,6 +74,9 @@ export async function deleteCelestialObject(objectID: number) {
     });
 
     if (!response.ok) {
+      if (response.status === 404) {
+        redirect("/404");
+      }
       const errorDetail = response.json();
       throw errorDetail;
     }
@@ -92,6 +101,10 @@ export async function getObservationDetails(
       }
     );
 
+    if (observationData.status === 404) {
+      redirect("/404");
+    }
+
     const observation = await observationData.json();
 
     return observation;
@@ -108,6 +121,10 @@ export async function deleteObservation(observationId: number) {
     });
 
     if (!response.ok) {
+      if (response.status === 404) {
+        redirect("/404");
+      }
+
       const errorDetail = response.json();
       throw errorDetail;
     }
