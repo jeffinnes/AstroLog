@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException 
-from sqlmodel import SQLModel, Session, create_engine, select
+from sqlmodel import SQLModel, Session, create_engine, select, delete
 from schemas import Celestial_Object, Celestial_Object_Input, Observation_Input, Observation
 
 load_dotenv()
@@ -149,9 +149,15 @@ def deleteObjectRecord(id: int) -> None:
     if not celObject:
       raise HTTPException(status_code = 404, detail = 'Celestial object not found')
 
+    # Delete the associated observations
+    deleteObservationsStatement = delete(Observation).where(Observation.celestial_obj_id == id)
+    deleteObservationsResult = session.exec(deleteObservationsStatement)
+    session.commit()
+
     # Delete the selected object
     session.delete(celObject)
     session.commit()
+
     return None
   
 
@@ -163,7 +169,7 @@ def deleteObjectRecord(id: int) -> None:
          description = 'Get all Observations for the Celestial Object indicated in the query parameter')
 def getObservations(celestial_object_id: int) -> list[Observation]:
    with Session(engine) as session:
-     statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == celestial_object_id)
+     statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == celestial_object_id).order_by(Observation.observation_date)
      observations = session.exec(statement).all()
      return list(observations)
 
@@ -175,6 +181,8 @@ def getOneObservation(id: int) -> Observation:
   with Session(engine) as session:
     statement = select(Observation).where(Observation.id == id) 
     observationRecord = session.exec(statement).first()
+    if observationRecord is None:
+      raise HTTPException(status_code=404, detail='Observation not found')
     return observationRecord
 
 # Add Observation record
@@ -231,9 +239,10 @@ def updateObservation(updatedObservation: Observation_Input, id: int) -> Observa
 
 # Delete Observation
 @app.delete('/observations/{id}',
-         tags = ['Observations'],
-         name = 'Delete an Observation record',
-         description = 'Deletes the Observation record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
+            status_code=204,
+            tags = ['Observations'],
+            name = 'Delete an Observation record',
+            description = 'Deletes the Observation record in the database with the matching ID. If an object with this ID does not exist it will return a 404 error.')
 def deleteObservation(id: int) -> None:
   with Session(engine) as session:
     # Select the object from the database
@@ -242,7 +251,7 @@ def deleteObservation(id: int) -> None:
 
     # Check that the object to delete exists
     if not observationRecord:
-      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+      raise HTTPException(status_code = 404, detail = 'Opservation record not found')
 
     # Delete the selected object
     session.delete(observationRecord)

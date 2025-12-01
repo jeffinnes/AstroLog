@@ -39,6 +39,11 @@ export default async function CelestialObjectsDetailPage({
               href={`/celestial-objects/detail/${celestialObjectDetail.id}/update${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Edit
             </Link>
+
+            <Link
+              href={`/celestial-objects/detail/${celestialObjectDetail.id}/delete${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
+              Delete
+            </Link>
             <h3>Information</h3>
             <p>
               <span className={styles.label}>NGC Designation:</span>{" "}
@@ -115,6 +120,11 @@ export default async function CelestialObjectsDetailPage({
                     <Link
                       href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
                       Edit
+                    </Link>
+
+                    <Link
+                      href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/delete?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
+                      Delete
                     </Link>
                   </div>
                 );
