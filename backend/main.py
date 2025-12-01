@@ -249,7 +249,7 @@ def deleteObservation(id: int) -> None:
 
     # Check that the object to delete exists
     if not observationRecord:
-      raise HTTPException(status_code = 404, detail = 'Celestial object not found')
+      raise HTTPException(status_code = 404, detail = 'Opservation record not found')
 
     # Delete the selected object
     session.delete(observationRecord)
