@@ -169,7 +169,7 @@ def deleteObjectRecord(id: int) -> None:
          description = 'Get all Observations for the Celestial Object indicated in the query parameter')
 def getObservations(celestial_object_id: int) -> list[Observation]:
    with Session(engine) as session:
-     statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == celestial_object_id)
+     statement = select(Observation).join(Celestial_Object, isouter = True).where(Celestial_Object.id == celestial_object_id).order_by(Observation.observation_date)
      observations = session.exec(statement).all()
      return list(observations)
 
@@ -181,6 +181,8 @@ def getOneObservation(id: int) -> Observation:
   with Session(engine) as session:
     statement = select(Observation).where(Observation.id == id) 
     observationRecord = session.exec(statement).first()
+    if observationRecord is None:
+      raise HTTPException(status_code=404, detail='Observation not found')
     return observationRecord
 
 # Add Observation record
