@@ -33,7 +33,7 @@ export default function DeleteButton({
           }
 
           await deleteObservation(observationId);
-          router.push(`/celestial-object/detail/${celestialObjectId}`);
+          router.push(`/celestial-objects/detail/${celestialObjectId}`);
           break;
 
         default:
