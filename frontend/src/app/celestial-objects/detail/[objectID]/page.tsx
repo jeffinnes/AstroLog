@@ -121,6 +121,11 @@ export default async function CelestialObjectsDetailPage({
                       href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
                       Edit
                     </Link>
+
+                    <Link
+                      href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/delete?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
+                      Delete
+                    </Link>
                   </div>
                 );
               })}
