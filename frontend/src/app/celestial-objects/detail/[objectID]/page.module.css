@@ -2,12 +2,6 @@
   grid-area: content;
 }
 
-.main {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
 .label {
   text-decoration: underline;
   font-weight: bold;

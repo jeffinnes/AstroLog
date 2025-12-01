@@ -6,4 +6,5 @@
   display: grid;
   align-self: start;
   grid-template-columns: repeat(12, 1fr);
+  margin-top: 1rem;
 }

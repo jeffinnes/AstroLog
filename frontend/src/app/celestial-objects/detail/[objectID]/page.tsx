@@ -28,6 +28,7 @@ export default async function CelestialObjectsDetailPage({
       <main className={styles.main}>
         <h2>Celestial Object Detail Info</h2>
         <Link
+          className='linkAsButton'
           href={
             callbackPage
               ? `/celestial-objects?page=${callbackPage}`
