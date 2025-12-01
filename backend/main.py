@@ -13,7 +13,7 @@ if dbConnectionURL is None:
   raise Exception('Database URL was not found. Please provide the url as "db_url" in the .env file.')
 
 # Create the database connection
-engine = create_engine(dbConnectionURL, echo=True)
+engine = create_engine(dbConnectionURL, echo=False)
 
 def createDBandTables():
   SQLModel.metadata.create_all(engine)
