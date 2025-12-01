@@ -1,6 +1,8 @@
 import type { Observation } from "@/types/sharedTypes";
 import { redirect } from "next/navigation";
 
+import styles from "./observationForm.module.css";
+
 export default async function ObservationForm({
   observation,
   objectId,
@@ -78,7 +80,7 @@ export default async function ObservationForm({
   }
 
   return (
-    <form action={sendObservationData}>
+    <form action={sendObservationData} className={styles.formGrid}>
       <label htmlFor='observationDate'>Observation Date</label>
       <input
         type='date'
@@ -86,6 +88,7 @@ export default async function ObservationForm({
         defaultValue={
           observation?.observation_date ? observation.observation_date : ""
         }
+        required
       />
 
       <label htmlFor='locationName'>location Name</label>
@@ -95,6 +98,7 @@ export default async function ObservationForm({
         defaultValue={
           observation?.location_name ? observation.location_name : ""
         }
+        required
       />
 
       <label htmlFor='latitude'>Latitude</label>
