@@ -36,6 +36,7 @@ export default async function createNewObservationPage({
         </h2>
 
         <Link
+          className='linkAsButton'
           href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>{`< back`}</Link>
 
         <Card>

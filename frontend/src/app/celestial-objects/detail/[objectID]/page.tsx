@@ -36,11 +36,13 @@ export default async function CelestialObjectsDetailPage({
         <Card>
           <div className={styles.informationWrapper}>
             <Link
+              className='linkAsButton'
               href={`/celestial-objects/detail/${celestialObjectDetail.id}/update${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Edit
             </Link>
 
             <Link
+              className='linkAsButton'
               href={`/celestial-objects/detail/${celestialObjectDetail.id}/delete${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Delete
             </Link>
@@ -84,6 +86,7 @@ export default async function CelestialObjectsDetailPage({
           <div className={styles.observationSectionWrapper}>
             <h3>Past Observations</h3>
             <Link
+              className='linkAsButton'
               href={`/celestial-objects/detail/${objectID}/observation/add-new?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
               Log Observation
             </Link>
@@ -118,11 +121,13 @@ export default async function CelestialObjectsDetailPage({
                     </p>
 
                     <Link
+                      className='linkAsButton'
                       href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
                       Edit
                     </Link>
 
                     <Link
+                      className='linkAsButton'
                       href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/delete?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
                       Delete
                     </Link>

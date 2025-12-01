@@ -45,6 +45,7 @@ export default async function deleteObjectPage({
               observationId={observationID}
             />
             <Link
+              className='linkAsButton'
               href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Go Back!
             </Link>
