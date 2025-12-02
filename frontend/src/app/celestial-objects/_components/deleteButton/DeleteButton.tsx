@@ -6,6 +6,8 @@ import {
   deleteObservation,
 } from "@/actions/apiInteractions";
 
+import styles from "./DeleteButton.module.css";
+
 export default function DeleteButton({
   targetType,
   celestialObjectId,
@@ -45,7 +47,9 @@ export default function DeleteButton({
   }
   return (
     <>
-      <button onClick={handleClick}>Delete</button>
+      <button className={styles.dangerButton} onClick={handleClick}>
+        Delete
+      </button>
       {deleteError && (
         <p>An error occured while performing the delete action.</p>
       )}

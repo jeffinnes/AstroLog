@@ -32,20 +32,24 @@ export default async function deleteObjectPage({
         </h2>
 
         <Card>
-          <p>
+          <p className={styles.warningText}>
             Are you sure you wish to delete this observation for Object {ngc}
             {name ? ` (${name})` : ""} made on {observation.observation_date}?
           </p>
-          <p>This action cannot be reversed!</p>
-          <DeleteButton
-            targetType='observation'
-            celestialObjectId={objectID}
-            observationId={observationID}
-          />
-          <Link
-            href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
-            Go Back!
-          </Link>
+          <p className={styles.warningText}>This action cannot be reversed!!</p>
+
+          <div className={styles.userActionWrapper}>
+            <DeleteButton
+              targetType='observation'
+              celestialObjectId={objectID}
+              observationId={observationID}
+            />
+            <Link
+              className='linkAsButton'
+              href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
+              Go Back!
+            </Link>
+          </div>
         </Card>
       </main>
     </div>

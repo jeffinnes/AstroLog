@@ -28,22 +28,27 @@ export default async function CelestialObjectsDetailPage({
       <main className={styles.main}>
         <h2>Celestial Object Detail Info</h2>
         <Link
+          className='linkAsButton'
           href={
             callbackPage
               ? `/celestial-objects?page=${callbackPage}`
               : `/celestial-objects`
           }>{`< back`}</Link>
         <Card>
-          <div className={styles.informationWrapper}>
+          <div className={styles.userActionsWrapper}>
             <Link
+              className='linkAsButton'
               href={`/celestial-objects/detail/${celestialObjectDetail.id}/update${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Edit
             </Link>
 
             <Link
+              className='linkAsButton'
               href={`/celestial-objects/detail/${celestialObjectDetail.id}/delete${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Delete
             </Link>
+          </div>
+          <div className={styles.informationWrapper}>
             <h3>Information</h3>
             <p>
               <span className={styles.label}>NGC Designation:</span>{" "}
@@ -84,6 +89,7 @@ export default async function CelestialObjectsDetailPage({
           <div className={styles.observationSectionWrapper}>
             <h3>Past Observations</h3>
             <Link
+              className='linkAsButton'
               href={`/celestial-objects/detail/${objectID}/observation/add-new?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
               Log Observation
             </Link>
@@ -118,11 +124,13 @@ export default async function CelestialObjectsDetailPage({
                     </p>
 
                     <Link
+                      className='linkAsButton'
                       href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/update?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
                       Edit
                     </Link>
 
                     <Link
+                      className='linkAsButton'
                       href={`/celestial-objects/detail/${objectID}/observation/${observation.id}/delete?ngc=${celestialObjectDetail.ngc_designation}${celestialObjectDetail.name ? `&name=${celestialObjectDetail.name}` : ""}${callbackPage ? `&callbackPage=${callbackPage}` : ""}`}>
                       Delete
                     </Link>

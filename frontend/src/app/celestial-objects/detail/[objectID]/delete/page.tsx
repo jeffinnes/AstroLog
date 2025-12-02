@@ -36,20 +36,26 @@ export default async function deleteObjectPage({
           </h2>
 
           <Card>
-            <p>
+            <p className={styles.warningText}>
               Are you sure you wish to delete the object with NGC Designation{" "}
               {celestialObjectDetail.ngc_designation}?
             </p>
-            <p>
+            <p className={styles.warningText}>
               {observations.length} logged observations will also be deleted.
-              This action cannot be reversed.
+              This action cannot be reversed!!
             </p>
 
-            <DeleteButton targetType='celestial' celestialObjectId={objectID} />
-            <Link
-              href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
-              Go Back!
-            </Link>
+            <div className={styles.userActionWrapper}>
+              <DeleteButton
+                targetType='celestial'
+                celestialObjectId={objectID}
+              />
+              <Link
+                className='linkAsButton'
+                href={`/celestial-objects/detail/${objectID}${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
+                Go Back!
+              </Link>
+            </div>
           </Card>
         </main>
       </div>

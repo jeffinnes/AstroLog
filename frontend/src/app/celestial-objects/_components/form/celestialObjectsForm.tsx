@@ -1,6 +1,8 @@
 import type { CelestialObject } from "@/types/sharedTypes";
 import { redirect } from "next/navigation";
 
+import styles from "./celestialObjectsForm.module.css";
+
 export default function CelestialObjectsForm({
   celestialObject,
   callbackPage,
@@ -89,7 +91,7 @@ export default function CelestialObjectsForm({
   }
 
   return (
-    <form action={sendObjectData}>
+    <form action={sendObjectData} className={styles.formGrid}>
       <label htmlFor='ngcDesignation'>NGC Designation</label>
       <input
         type='text'

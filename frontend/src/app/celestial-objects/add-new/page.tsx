@@ -21,6 +21,7 @@ export default async function createNewObjectPage({
         <h2>Add a New Celestial Object</h2>
 
         <Link
+          className='linkAsButton'
           href={
             callbackPage
               ? `/celestial-objects?page=${callbackPage}`
