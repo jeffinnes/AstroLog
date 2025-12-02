@@ -35,7 +35,7 @@ export default async function CelestialObjectsDetailPage({
               : `/celestial-objects`
           }>{`< back`}</Link>
         <Card>
-          <div className={styles.informationWrapper}>
+          <div className={styles.userActionsWrapper}>
             <Link
               className='linkAsButton'
               href={`/celestial-objects/detail/${celestialObjectDetail.id}/update${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
@@ -47,6 +47,8 @@ export default async function CelestialObjectsDetailPage({
               href={`/celestial-objects/detail/${celestialObjectDetail.id}/delete${callbackPage ? `?callbackPage=${callbackPage}` : ""}`}>
               Delete
             </Link>
+          </div>
+          <div className={styles.informationWrapper}>
             <h3>Information</h3>
             <p>
               <span className={styles.label}>NGC Designation:</span>{" "}
